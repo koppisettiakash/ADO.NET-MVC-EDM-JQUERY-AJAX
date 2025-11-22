@@ -1,0 +1,32 @@
+﻿
+@{
+    ViewBag.Title = "Index1";
+}
+
+<h1>Updating</h1>
+<html>
+<body>
+    <form>
+        ExixtingEmp ID:<input type="text" id="txt1" /><br />
+        Emp Name:<input type="text" id="txt2" /><br />
+        Salary:<input type="text" id="txt3" /><br />
+        <input type="submit" id="button1" value="Update" />
+        <div id="div1"></div>
+    </form>
+    <script src="~/Scripts/jquery-3.4.1.js"></script>
+    <script>
+        $("#button1").click(fun1);
+        function fun1(event) {
+            event.preventDefault();
+            var mydata = { "EmpId": $("#txt1").val(), "EmpName": $("#txt2").val(), "Salary": $("#txt3").val() };
+            $.ajax({ url: "/Employee/UpdateEmp/", type: "POST", data: mydata, success: fun2, error: fun3 });
+        }
+        function fun2(response) {
+            $("#div1").html(response);
+        }
+        function fun3(xhr) {
+            alert(xhr.responseText);
+        }
+    </script>
+</body>
+</html>
